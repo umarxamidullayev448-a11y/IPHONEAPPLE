@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apple Uzbekistan — Premium Apple Internet-Do‘koni</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="navbar" id="navbar">
+      <div class="container nav-inner">
+        <a href="#/" class="brand" aria-label="Apple Uzbekistan Bosh sahifa">
+          <svg viewBox="0 0 17 20" fill="currentColor" class="apple-logo" aria-hidden="true">
+            <path
+              d="M13.97 10.63c-.02-2.18 1.78-3.24 1.86-3.29-1.02-1.49-2.6-1.69-3.16-1.72-1.33-.14-2.62.79-3.3.79-.69 0-1.74-.78-2.87-.75-1.46.02-2.82.86-3.57 2.17-1.54 2.66-.39 6.59 1.09 8.75.73 1.05 1.59 2.23 2.72 2.19 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.85.68 1.18-.02 1.92-1.06 2.63-2.12.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.27-.87-2.29-3.52zm-2.17-6.41c.6-.73 1.01-1.73.9-2.75-.87.04-1.94.58-2.56 1.3-.55.64-1.04 1.67-.91 2.66.97.07 1.97-.49 2.57-1.21z"
+            />
+          </svg>
+          <span>Apple Uzbekistan</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Asosiy menyu">
+          <a href="#/" data-route="/">Bosh sahifa</a>
+          <a href="#/iphone" data-route="/iphone">iPhone</a>
+          <a href="#/mac" data-route="/mac">Mac</a>
+          <a href="#/ipad" data-route="/ipad">iPad</a>
+          <a href="#/watch" data-route="/watch">Apple Watch</a>
+          <a href="#/airpods" data-route="/airpods">AirPods</a>
+          <a href="#/aksessuarlar" data-route="/aksessuarlar">Aksessuarlar</a>
+          <a href="#/biz-haqimizda" data-route="/biz-haqimizda">Biz haqimizda</a>
+          <a href="#/aloqa" data-route="/aloqa">Aloqa</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" class="icon-btn" id="searchToggleBtn" title="Qidiruv" aria-label="Qidiruv">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+
+          <a href="#/sevimlilar" class="icon-btn" title="Sevimlilar" aria-label="Sevimlilar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+            <span class="badge badge-dark hidden" id="wishlistBadge">0</span>
+          </a>
+
+          <a href="#/savatcha" class="icon-btn" title="Savatcha" aria-label="Savatcha">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span class="badge badge-blue hidden" id="cartBadge">0</span>
+          </a>
+
+          <div class="auth-actions" id="navAuthActions"></div>
+
+          <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Menyu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Qidiruv paneli -->
+      <div class="search-drawer hidden" id="searchDrawer">
+        <div class="container search-drawer-inner">
+          <form id="globalSearchForm" class="search-form">
+            <input
+              type="text"
+              id="globalSearchInput"
+              placeholder="Mahsulotlarni qidiring (iPhone 17 Pro, MacBook M5, AirPods...)"
+            />
+            <button type="submit" class="btn btn-blue btn-sm">Qidirish</button>
+          </form>
+          <div class="search-quick-results" id="searchQuickResults"></div>
+        </div>
+      </div>
+
+      <!-- Mobil menyu -->
+      <div class="mobile-drawer hidden" id="mobileDrawer">
+        <nav class="mobile-nav">
+          <a href="#/">Bosh sahifa</a>
+          <a href="#/iphone">iPhone</a>
+          <a href="#/mac">Mac</a>
+          <a href="#/ipad">iPad</a>
+          <a href="#/watch">Apple Watch</a>
+          <a href="#/airpods">AirPods</a>
+          <a href="#/aksessuarlar">Aksessuarlar</a>
+          <a href="#/qidiruv">Kengaytirilgan qidiruv</a>
+          <a href="#/biz-haqimizda">Biz haqimizda</a>
+          <a href="#/aloqa">Aloqa</a>
+          <div id="mobileAuthLinks" class="mobile-auth"></div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="app" class="main-content"></main>
+
+    <footer class="footer">
+      <div class="container">
+        <p class="footer-note">
+          Apple Uzbekistan — O‘zbekiston bo‘ylab Apple mahsulotlari uchun mo‘ljallangan zamonaviy
+          internet-do‘kon. Barcha narxlar so‘mda (UZS) ko‘rsatilgan. Onlayn to‘lov usullari demo
+          rejimda ishlaydi.
+        </p>
+        <div class="footer-grid">
+          <div>
+            <h4>Katalog</h4>
+            <ul>
+              <li><a href="#/iphone">iPhone</a></li>
+              <li><a href="#/mac">Mac</a></li>
+              <li><a href="#/ipad">iPad</a></li>
+              <li><a href="#/watch">Apple Watch</a></li>
+              <li><a href="#/airpods">AirPods</a></li>
+              <li><a href="#/aksessuarlar">Aksessuarlar</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Hisob va Xarid</h4>
+            <ul>
+              <li><a href="#/savatcha">Savatcha</a></li>
+              <li><a href="#/sevimlilar">Sevimlilar</a></li>
+              <li><a href="#/buyurtma">Buyurtma berish</a></li>
+              <li><a href="#/buyurtmalar">Buyurtmalar tarixi</a></li>
+              <li><a href="#/profil">Shaxsiy profil</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Avtorizatsiya</h4>
+            <ul>
+              <li><a href="#/kirish">Tizimga kirish</a></li>
+              <li><a href="#/royxatdan-otish">Ro‘yxatdan o‘tish</a></li>
+              <li><a href="#/qidiruv">Qidiruv va Filter</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Kompaniya</h4>
+            <ul>
+              <li><a href="#/biz-haqimizda">Biz haqimizda</a></li>
+              <li><a href="#/aloqa">Aloqa va Manzil</a></li>
+              <li>Toshkent, Amir Temur ko‘chasi 108</li>
+              <li>+998 (71) 200-00-17</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span> © 2026 Apple Uzbekistan. Barcha huquqlar himoyalangan.</span>
+          <span>O‘zbekiston (UZS)</span>
+        </div>
+      </div>
+    </footer>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="js/products.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
